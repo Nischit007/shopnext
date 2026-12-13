@@ -1,5 +1,19 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## shadcn/ui
+
+This project uses shadcn/ui with the Radix Nova preset. To initialize it in a new project:
+
+```bash
+npx shadcn@4.24.1 init -t next -b radix -p nova -y --no-monorepo --no-rtl
+```
+
+Use double-dash options (`--no-monorepo`, `--no-rtl`), not slash-prefixed arguments such as `/-no-monorepo`. The CLI interprets slash-prefixed values as component or registry item names, which can produce a registry URL ending in `//-no-monorepo.json` or `//-no-rtl.json`.
+
+If `components.json` already exists, add `--force --no-reinstall` to the command to overwrite the configuration without reinstalling existing UI components. That recovery command was used to complete this project's setup.
+
+References: [shadcn CLI](https://ui.shadcn.com/docs/cli) and [Next.js installation](https://ui.shadcn.com/docs/installation/next).
+
 ## Getting Started
 
 First, run the development server:
