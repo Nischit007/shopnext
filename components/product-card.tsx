@@ -3,6 +3,7 @@ import { formatPrice } from "@/lib/format";
 import Image from "next/image";
 import { Badge } from "./ui/badge";
 import { Product } from "@/types/product";
+import Link from "next/link";
 
 
 type ProductCardProps = {
@@ -10,12 +11,15 @@ type ProductCardProps = {
   product: Product
 };
 
+
 export const ProductCard = ({
   product,
   eager = false,
 }: ProductCardProps) => {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition hover:shadow-lg">
+    <Link
+    href={`/products/${product.slug}`}
+     className="group flex h-full flex-col overflow-hidden rounded-xl border bg-card transition hover:shadow-lg">
       {/* Product Image */}
       <div className="relative aspect-square w-full overflow-hidden bg-muted">
         <Image
@@ -49,6 +53,6 @@ export const ProductCard = ({
           {formatPrice(product.priceInCents)}
         </p>
       </div>
-    </article>
+    </Link>
   );
 };

@@ -49,7 +49,13 @@ export const sampleProducts:Product[] = [
         imageUrl: "/products/usb-c-hub.jpg",
         stock: 80,
         category: { name: "Accessories" },
-    }]
+    }
+]
 
 
 // export const sampleProducts = []
+
+export   function getSampleProduct(slug: string) {
+// await new Promise((resolve) => setTimeout(resolve, 3000));
+return sampleProducts.find((p) => p.slug == slug);
+}
