@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Store } from "lucide-react";
+import { CartButton } from "./cart-button";
 export function SiteHeader() {
     return (
         <header className="bg-background/90 sticky top-0 z-40 border-b backdrop-blur">
@@ -12,7 +13,10 @@ export function SiteHeader() {
                         Products
                     </Link>
                 </nav>
-        </div>
-</header >
-);
+                <div className="ml-auto flex items-center gap-2">
+                    <CartButton />
+                </div>
+            </div>
+        </header >
+    );
 }

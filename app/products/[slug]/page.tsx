@@ -5,6 +5,7 @@ import { formatPrice } from "@/lib/format";
 import { getSampleProduct, sampleProducts } from "@/lib/sample-products";
 import { SlugProps } from "@/types/slug";
 import { getProductBySlug } from "@/lib/data/products";
+import { AddToCartButton } from "@/components/add-to-cart-button";
 
 
 // Pre-render every known product page at build time (SSG).
@@ -13,7 +14,7 @@ export async function generateStaticParams() {
 }
 
 
-export default async function ProductPage({params}: SlugProps
+export default async function ProductPage({ params }: SlugProps
 ) {
 
     const { slug } = await params;
@@ -43,6 +44,16 @@ export default async function ProductPage({params}: SlugProps
                 <p className="text-sm" data-testid="stock">
                     {product.stock > 0 ? `${product.stock} in stock` : "Out of stock"}
                 </p>
+                <AddToCartButton
+                    product={{
+                        productId: product.id,
+                        slug: product.slug,
+                        name: product.name,
+                        priceInCents: product.priceInCents,
+                        imageUrl: product.imageUrl,
+                        maxStock: product.stock,
+                    }}
+                />
             </div>
         </article>
     );
