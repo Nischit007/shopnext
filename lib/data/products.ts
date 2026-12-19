@@ -14,22 +14,37 @@ export async function getProducts(query: ProductQuery) {
 
     const where: Prisma.ProductWhereInput = {
         ...(query.q && {
-        OR: [
-            { name: { contains: query.q, mode: "insensitive" } },  
-            { description: { contains: query.q, mode: "insensitive" } },
-        ],
-    }),
-};
+            OR: [
+                { name: { contains: query.q, mode: "insensitive" } },
+                { description: { contains: query.q, mode: "insensitive" } },
+            ],
+        }),
+        ...(query.category && { category: { slug: query.category } }),
+    };
 
+    const orderBy: Prisma.ProductOrderByWithRelationInput =
+        query.sort == "price-asc"
+            ? { priceInCents: "asc" }
+            : query.sort == "price-desc"
+                ? { priceInCents: "desc" }
+                : { createdAt: "desc" };
 
-return await db.product.findMany({
-    where,
-    orderBy: { createdAt: "desc" },
-    include: { category: true },
-});
+    return await db.product.findMany({
+        where,
+        // orderBy: { createdAt: "desc" },
+        orderBy,
+        include: { category: true },
+    });
 }
 
 
+export async function getCategories() {
+    "use cache";
+    cacheLife("days");
+    cacheTag("categories");
+
+    return db.category.findMany({ orderBy: { name: "asc" } });
+}
 
 
 export async function getFeaturedProducts() {
