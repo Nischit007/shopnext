@@ -1,12 +1,13 @@
 
 import { ProductGrid } from "@/components/product-grid";
 import { Button } from "@/components/ui/button";
-import { sampleProducts } from "@/lib/sample-products";
+import { getFeaturedProducts } from "@/lib/data/products";
+
 import Link from "next/link";
 
 
-export default function HomePage() {
-    const featured = sampleProducts.slice(0, 4);
+export default async function HomePage() {
+    const featured = await getFeaturedProducts()
     return (
         <div className="space-y-12">
             <section className="bg-brand rounded-2xl px-8 py-16 text-white">

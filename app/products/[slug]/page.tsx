@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { formatPrice } from "@/lib/format";
 import { getSampleProduct, sampleProducts } from "@/lib/sample-products";
 import { SlugProps } from "@/types/slug";
+import { getProductBySlug } from "@/lib/data/products";
 
 
 // Pre-render every known product page at build time (SSG).
@@ -16,7 +17,7 @@ export default async function ProductPage({params}: SlugProps
 ) {
 
     const { slug } = await params;
-    const product = getSampleProduct(slug);
+    const product = await getProductBySlug(slug);
     if (!product) notFound(); // shows app/not-found.tsx (and a noindex tag)
 
     return (
